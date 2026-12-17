@@ -221,7 +221,8 @@
     .work-row p { margin-bottom: 0; flex: 1; }
 
     #work-btn {
-      flex-shrink: 0;
+      display: block;
+      margin-bottom: 28px;
       background: transparent;
       border: 1px solid rgba(255,255,255,0.45);
       color: rgba(255,255,255,0.75);
@@ -339,9 +340,11 @@
         <!-- ── PANEL 1: Bio ── -->
         <div class="about-panel" id="bio-panel">
 
+          <button id="work-btn" aria-label="See my work">my work</button>
+
           <p>
             I'm <a href="https://www.linkedin.com/in/emmavuletic/" target="_blank" rel="noopener">Emma</a>,
-            a journalist, editorial strategist and communications leader working at the intersection of technology, business and emerging ideas.
+            a journalist, editorial strategist and communications leader working across technology, business and emerging ideas.
           </p>
 
           <p>
@@ -349,16 +352,28 @@
           </p>
 
           <p>
-            My experience spans high-growth <a href="https://www.thecopyguild.com/blog/why-thought-leadership-matters-more-in-the-age-of-ai-and-geo" target="_blank" rel="noopener">enterprise software</a>, <a href="https://www.thecopyguild.com/blog/naturalaiagents" target="_blank" rel="noopener">artificial intelligence</a>, <a href="https://www.public.digital" target="_blank" rel="noopener">government digital transformation</a> and <a href="https://www.smh.com.au/money/the-politics-of-shopping-are-consumer-boycotts-effective-20161128-gsywwm.html" target="_blank" rel="noopener">international journalism</a>. Across all of it, my approach is consistent: get close to the people doing the work, ask the questions that matter, and find the evidence that makes an argument worth believing.
+            As Head of Content at <a href="https://www.public.digital" target="_blank" rel="noopener">Public Digital</a>, a consultancy founded by the leaders of the UK Government Digital Service, I worked alongside experts advising governments and large institutions around the world on digital transformation. I helped develop and publish their thinking through <a href="https://public.digital/insights" target="_blank" rel="noopener">long-form editorial</a>, parliamentary submissions, policy memoranda, <a href="https://public.digital/pd-insights/client-stories/developing-a-scalable-and-sustainable-model-for-doing-digital-in-edo-state-nigeria" target="_blank" rel="noopener">customer stories</a>, <a href="https://www.linkedin.com/company/publicdigital/posts/" target="_blank" rel="noopener">social</a> and film. That work gave me a deeper understanding of why complex organisations struggle to change, and what it takes for technology to transform the way they operate.
           </p>
 
-          <div class="work-row">
-            <p>
-              I've written for <a href="https://www.smh.com.au/money/the-politics-of-shopping-are-consumer-boycotts-effective-20161128-gsywwm.html" target="_blank" rel="noopener">The Sydney Morning Herald</a>, <a href="https://www.theage.com.au/money/the-politics-of-shopping-are-consumer-boycotts-effective-20161128-gsywwm.html" target="_blank" rel="noopener">The Age</a>,
-              <a href="https://www.forbes.com/councils/forbestechcouncil/2023/04/07/five-ways-to-improve-your-acquisition-valuation-for-your-saas-startup/" target="_blank" rel="noopener">Forbes</a>, <a href="https://board.fastcompany.com/fast-company-executive-board/why-rapid-growth-for-a-start-up-isnt-always-good/90880578/" target="_blank" rel="noopener">Fast Company</a>, MSN and <a href="https://www.independent.co.uk/author/emma-vuletic" target="_blank" rel="noopener">The Independent</a>, covering consumer issues, policy, work and technology.
-            </p>
-            <button id="work-btn" aria-label="See my work">work</button>
-          </div>
+          <p>
+            Previously, as Managing Editor at Threecolts, a $90 million enterprise software startup, I built the content and social function from the ground up as the company expanded from 21 to 150 employees across 31 countries. Working directly with the CEO, I led <a href="https://www.forbes.com/councils/forbestechcouncil/2023/04/07/five-ways-to-improve-your-acquisition-valuation-for-your-saas-startup/" target="_blank" rel="noopener">funding communications</a>, developed executive <a href="https://www.thecopyguild.com/blog/why-thought-leadership-matters-more-in-the-age-of-ai-and-geo" target="_blank" rel="noopener">thought leadership</a> for American publications and grew organic search traffic by 30%.
+          </p>
+
+          <p>
+            My journalism and executive editorial work have appeared in <a href="https://www.smh.com.au/money/the-politics-of-shopping-are-consumer-boycotts-effective-20161128-gsywwm.html" target="_blank" rel="noopener">The Sydney Morning Herald</a>, <a href="https://www.theage.com.au/money/the-politics-of-shopping-are-consumer-boycotts-effective-20161128-gsywwm.html" target="_blank" rel="noopener">The Age</a>, <a href="https://www.forbes.com/councils/forbestechcouncil/2023/04/07/five-ways-to-improve-your-acquisition-valuation-for-your-saas-startup/" target="_blank" rel="noopener">Forbes</a>, <a href="https://board.fastcompany.com/fast-company-executive-board/why-rapid-growth-for-a-start-up-isnt-always-good/90880578/" target="_blank" rel="noopener">Fast Company</a>, MSN and <a href="https://www.independent.co.uk/author/emma-vuletic" target="_blank" rel="noopener">The Independent</a>, covering business, technology, consumer behaviour and the changing nature of work.
+          </p>
+
+          <p>
+            I'm particularly interested in <a href="https://www.thecopyguild.com/blog/naturalaiagents" target="_blank" rel="noopener">artificial intelligence</a>, both as a subject and as a tool for building things. I've explored agentic AI, designed AI-assisted product features and developed editorial systems that bring together human judgement and emerging technology.
+          </p>
+
+          <p>
+            Before journalism and technology, I worked in film and theatre with BAFTA- and Oscar-nominated teams. That's where I learned to find the human story inside complex material, understand narrative structure and recognise what makes an idea compelling.
+          </p>
+
+          <p>
+            Across all of my work, my approach is consistent: get close to the people doing the work, ask the questions that matter, and find the evidence that makes an argument worth believing.
+          </p>
 
           <p><a href="mailto:emmavuletic@gmail.com">emmavuletic@gmail.com</a></p>
 
@@ -583,19 +598,22 @@
     let masterGain   = null;
     let reverb       = null;
     let muted        = false;
-    const whisperFiles = [
-      "djartmusic-radio-tuning-1-298746.mp3",
-    ];
-    const whisperBuffers = [];   /* loaded once audio context is ready */
+    const whisperFile = "djartmusic-radio-tuning-1-298746.mp3";
+    let whisperAudio  = null;
+    let whisperSource = null;
+    let whisperGain   = null;
 
     function loadWhispers() {
-      whisperFiles.forEach((file, i) => {
-        fetch(file)
-          .then(r => r.arrayBuffer())
-          .then(ab => ctx.decodeAudioData(ab))
-          .then(buf => { whisperBuffers[i] = buf; })
-          .catch(() => {});   /* silently skip if file missing */
-      });
+      whisperAudio = new Audio(whisperFile);
+      whisperAudio.preload = "auto";
+      whisperAudio.crossOrigin = "anonymous";
+      try {
+        whisperSource = ctx.createMediaElementSource(whisperAudio);
+        whisperGain   = ctx.createGain();
+        whisperGain.gain.value = 0;
+        whisperSource.connect(whisperGain);
+        whisperGain.connect(masterGain);
+      } catch(e) {}
     }
     let bounceCount  = 0;
     let lastBellIdx  = -1;   /* melodic step tracking */
@@ -774,36 +792,28 @@
       }); /* end withAudio */
     }
 
-    /* ── Whispers: helloOnly=true → hello file only; false → both files ── */
+    /* ── Whispers: radio static clip ── */
     function playWhispers() {
-      if (!ctx || muted) return;
-      const buf = whisperBuffers[0];
-      if (!buf) return;
+      if (!ctx || muted || !whisperAudio || !whisperGain) return;
       withAudio(() => {
-      const t = ctx.currentTime;
+        const t = ctx.currentTime;
+        radioPlays++;
+        const offsets    = [2.0, 4.0, 6.0, 8.0, 10.0];
+        const fileOffset = offsets[Math.min(radioPlays - 1, offsets.length - 1)] || 2.0;
+        const dur        = 3.0;
+        const vol        = 0.04;
 
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
+        whisperAudio.currentTime = fileOffset;
+        whisperAudio.play().catch(() => {});
 
-      radioPlays++;
-      const offsets    = [2.0, 4.0, 6.0, 8.0, 10.0];
-      const fileOffset = Math.min(offsets[Math.min(radioPlays - 1, offsets.length - 1)], buf.duration - 3.1);
-      const dur        = Math.min(3.0, buf.duration - fileOffset);
+        whisperGain.gain.cancelScheduledValues(t);
+        whisperGain.gain.setValueAtTime(0, t);
+        whisperGain.gain.linearRampToValueAtTime(vol, t + 0.6);
+        whisperGain.gain.setValueAtTime(vol, t + dur - 1.2);
+        whisperGain.gain.linearRampToValueAtTime(0, t + dur);
 
-      const env = ctx.createGain();
-      const fadeIn  = 0.6;
-      const fadeOut = 1.2;
-      const vol     = 0.03;
-      env.gain.setValueAtTime(0, t);
-      env.gain.linearRampToValueAtTime(vol, t + fadeIn);
-      env.gain.setValueAtTime(vol, t + dur - fadeOut);
-      env.gain.linearRampToValueAtTime(0, t + dur);
-
-      src.connect(env);
-      env.connect(masterGain);
-      src.start(t, fileOffset);
-      src.stop(t + dur);
-      }); /* end withAudio */
+        setTimeout(() => { whisperAudio.pause(); }, dur * 1000);
+      });
     }
 
     /* ── Dispatch: 3=hello · 5=chime · 7=whispers · then random ── */
