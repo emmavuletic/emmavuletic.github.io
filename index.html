@@ -323,7 +323,12 @@
       }
       .work-row { flex-direction: column; align-items: flex-start; gap: 12px; }
       .about-panel { padding: 48px 20px 44px; font-size: 14px; line-height: 1.75; }
-      .car-btn { width: 32px; height: 32px; font-size: 14px; }
+      .carousel { flex-wrap: wrap; gap: 12px; }
+      .car-frame { order: 1; width: 100%; flex: none; aspect-ratio: 4/3; }
+      #car-prev { order: 2; }
+      #car-next { order: 3; }
+      .car-btn { width: 40px; height: 40px; font-size: 18px; }
+      #photos-panel h2 { margin-bottom: 56px; }
     }
   </style>
 </head>
@@ -405,7 +410,7 @@
      role="button"
      tabindex="0"
      aria-label="Open about"
-  ><span id="ball-text" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-size:clamp(13px,2.2vmin,18px);color:rgba(255,255,255,0.45);letter-spacing:0.08em;pointer-events:none;user-select:none;">ev</span></div>
+  ><span id="ball-text" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-size:clamp(13px,2.2vmin,18px);color:rgba(255,255,255,0.45);letter-spacing:0.08em;pointer-events:none;user-select:none;">∴</span></div>
 
   <button id="sound-btn" aria-label="Start sound">
     <!-- speaker icon: shown when sound is off -->
