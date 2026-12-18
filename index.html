@@ -354,14 +354,16 @@
     @media (max-width: 600px) {
       #about-card { width: 95%; }
       #about-close { top: 80px; right: 16px; font-size: 18px; }
-      #bio-panel { position: relative; padding: 128px 20px 44px; font-size: 14px; line-height: 1.75; }
+      #bio-panel { position: relative; padding: 180px 20px 44px; font-size: 19px; line-height: 1.85; }
       #work-btn {
         position: absolute;
-        top: 80px; left: 20px;
+        top: 100px; left: 20px;
         order: unset;
+        margin-bottom: 48px;
       }
+      #bio-panel > p:first-of-type { margin-top: 36px; }
       .work-row { flex-direction: column; align-items: flex-start; gap: 12px; }
-      .about-panel { padding: 48px 20px 44px; font-size: 14px; line-height: 1.75; }
+      .about-panel { padding: 48px 20px 44px; font-size: 19px; line-height: 1.85; }
       .carousel { flex-wrap: wrap; gap: 12px; }
       .car-frame { order: 1; width: 100%; flex: none; aspect-ratio: 4/3; }
       #car-prev { order: 2; }
@@ -369,17 +371,24 @@
       .car-btn { width: 40px; height: 40px; font-size: 18px; }
       #photos-panel h2 { margin-bottom: 56px; }
       #wiki-caption {
-        top: auto;
-        bottom: 20px;
+        top: 16px;
+        bottom: auto;
         right: auto;
         left: 50%;
         transform: translateX(-50%);
         text-align: center;
         font-size: 10px;
         white-space: normal;
-        max-width: 240px;
+        max-width: 260px;
+        height: auto;
       }
       #wiki-flicker { font-size: 10px; }
+      #sound-btn {
+        top: 22px; right: 14px;
+        width: 26px; height: 26px;
+        box-shadow: 0 0 10px rgba(255,255,255,0.15);
+      }
+      #sound-btn svg { width: 12px; height: 12px; }
     }
   </style>
 </head>
@@ -407,7 +416,7 @@
           </p>
 
           <p>
-            Previously, as Managing Editor at Threecolts, a $90 million enterprise software startup, I built the editorial function from the ground up as the company expanded from 21 to 150 employees across 31 countries. Working directly with the CEO, I helped shape the company's narrative, developed executive <a href="https://www.thecopyguild.com/blog/why-thought-leadership-matters-more-in-the-age-of-ai-and-geo" target="_blank" rel="noopener">thought leadership</a> for American publications and grew organic search traffic by 30%.
+            Previously, as Managing Editor at Threecolts, a $90 million enterprise software startup, I built the editorial function from the ground up as the company expanded from 21 to 150 employees across 31 countries. Working directly with the CEO, I helped shape the company's narrative, developed executive <a href="https://www.thecopyguild.com/blog/why-thought-leadership-matters-more-in-the-age-of-ai-and-geo" target="_blank" rel="noopener">thought leadership</a> for American publications and grew organic search traffic significantly.
           </p>
 
           <p>
