@@ -6,7 +6,7 @@
   <title>Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=Barlow:wght@300;400;500&family=Space+Mono&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -94,18 +94,48 @@
       border-top: none;
       border-left: none;
       border-right: none;
-      font-family: system-ui, sans-serif;
+      font-family: 'Barlow', sans-serif;
     }
     #enter:hover, #enter:focus-visible {
       color: rgba(255,255,255,0.75);
       outline: none;
     }
 
+    /* ── Wikipedia caption ── */
+    #wiki-caption {
+      position: fixed;
+      top: 20px;
+      right: 160px;
+      height: 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.75);
+      letter-spacing: 0.04em;
+      line-height: 1.6;
+      text-align: right;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 200;
+    }
+    #wiki-flicker {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+      min-height: 14px;
+    }
+
     /* ── Sound toggle ── */
     #sound-btn {
       position: fixed;
-      top: 20px; right: 20px;
-      background: #ffe000;
+      top: 20px; right: 48px;
+      background: #ffffff;
       border: none;
       border-radius: 50%;
       width: 52px; height: 52px;
@@ -117,9 +147,9 @@
       transition: background 0.2s, transform 0.15s;
       z-index: 200;
       padding: 0;
-      box-shadow: 0 0 22px rgba(255,224,0,0.7);
+      box-shadow: 0 0 22px rgba(255,255,255,0.25);
     }
-    #sound-btn:hover { background: #ffed4a; transform: scale(1.08); }
+    #sound-btn:hover { background: #e0e0e0; transform: scale(1.08); }
     #sound-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
     #sound-btn svg { width: 22px; height: 22px; }
 
@@ -154,9 +184,10 @@
       position: relative;
       transform: translateY(12px);
       transition: transform 0.45s ease;
-      font-family: 'Libre Baskerville', Georgia, serif;
-      font-size: 15px;
-      line-height: 1.8;
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 19px;
+      font-weight: 300;
+      line-height: 1.9;
       color: rgba(255,255,255,0.82);
     }
     #about-overlay.open #about-card { transform: translateY(0); }
@@ -178,13 +209,18 @@
       scrollbar-width: none;
       box-sizing: border-box;
     }
+
+    #bio-panel > p,
+    #bio-panel > div {
+      max-width: 680px;
+    }
     .about-panel::-webkit-scrollbar { display: none; }
     .about-panel { -webkit-overflow-scrolling: touch; }
 
     /* ── Typography ── */
-    .about-panel p { margin-bottom: 18px; color: rgba(255,255,255,0.72); }
+    .about-panel p { margin-bottom: 24px; color: rgba(255,255,255,0.72); }
     .about-panel p:last-child { margin-bottom: 0; }
-    .about-panel a { color: rgba(255,255,255,0.75); text-decoration: underline; text-underline-offset: 3px; }
+    .about-panel a { color: rgba(255,255,255,0.75); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
     .about-panel a:hover { color: #fff; }
     .about-panel em { font-style: italic; color: rgba(255,255,255,0.5); }
 
@@ -197,7 +233,7 @@
     /* ── Close button ── */
     #about-close {
       position: absolute;
-      top: 20px; right: 20px;
+      top: 80px; right: 160px;
       background: none;
       border: none;
       color: rgba(255,255,255,0.3);
@@ -222,11 +258,13 @@
 
     #work-btn {
       display: block;
+      margin-top: 20px;
       margin-bottom: 28px;
       background: transparent;
       border: 1px solid rgba(255,255,255,0.45);
       color: rgba(255,255,255,0.75);
-      font-family: 'Libre Baskerville', serif;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 400;
       font-size: 11px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -329,6 +367,18 @@
       #car-next { order: 3; }
       .car-btn { width: 40px; height: 40px; font-size: 18px; }
       #photos-panel h2 { margin-bottom: 56px; }
+      #wiki-caption {
+        top: auto;
+        bottom: 20px;
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        font-size: 10px;
+        white-space: normal;
+        max-width: 240px;
+      }
+      #wiki-flicker { font-size: 10px; }
     }
   </style>
 </head>
@@ -347,21 +397,18 @@
 
           <button id="work-btn" aria-label="See my work">my work</button>
 
+          <p style="font-size:12px;font-family:'Barlow',sans-serif;font-weight:300;color:rgba(255,255,255,0.3);letter-spacing:0.04em;margin-bottom:28px;font-style:italic;">* The bubble's velocity is driven by the frequency of live human edits to Wikipedia.</p>
+
           <p>
-            I'm <a href="https://www.linkedin.com/in/emmavuletic/" target="_blank" rel="noopener">Emma</a>,
-            a journalist, editorial strategist and communications leader working across technology, business and emerging ideas.
+            I'm <a href="https://www.linkedin.com/in/emmavuletic/" target="_blank" rel="noopener">Emma</a>, a journalist and editorial strategist working at the intersection of technology, business and culture. I build editorial functions, develop original ideas and work across writing, film and digital media. I'm particularly interested in the larger stories behind technological change — how it reshapes institutions, human behaviour and the way we understand the world.
           </p>
 
           <p>
-            I build <a href="https://public.digital/insights" target="_blank" rel="noopener">editorial functions</a>, develop distinctive company narratives and work directly with founders, engineers and subject-matter experts to turn complex technology into stories worth reading.
+            As Head of Content at <a href="https://www.public.digital" target="_blank" rel="noopener">Public Digital</a>, a consultancy founded by the leaders of the UK Government Digital Service, I worked alongside experts advising governments and large institutions around the world on digital transformation. I developed their thinking into <a href="https://public.digital/insights" target="_blank" rel="noopener">long-form editorial</a>, parliamentary submissions, policy memoranda, <a href="https://public.digital/pd-insights/client-stories/developing-a-scalable-and-sustainable-model-for-doing-digital-in-edo-state-nigeria" target="_blank" rel="noopener">customer stories</a> and film. That work gave me a deeper understanding of why complex organisations struggle to change, and what it takes for technology to transform the way they operate.
           </p>
 
           <p>
-            As Head of Content at <a href="https://www.public.digital" target="_blank" rel="noopener">Public Digital</a>, a consultancy founded by the leaders of the UK Government Digital Service, I worked alongside experts advising governments and large institutions around the world on digital transformation. I helped develop and publish their thinking through <a href="https://public.digital/insights" target="_blank" rel="noopener">long-form editorial</a>, parliamentary submissions, policy memoranda, <a href="https://public.digital/pd-insights/client-stories/developing-a-scalable-and-sustainable-model-for-doing-digital-in-edo-state-nigeria" target="_blank" rel="noopener">customer stories</a>, <a href="https://www.linkedin.com/company/publicdigital/posts/" target="_blank" rel="noopener">social</a> and film. That work gave me a deeper understanding of why complex organisations struggle to change, and what it takes for technology to transform the way they operate.
-          </p>
-
-          <p>
-            Previously, as Managing Editor at Threecolts, a $90 million enterprise software startup, I built the content and social function from the ground up as the company expanded from 21 to 150 employees across 31 countries. Working directly with the CEO, I led <a href="https://www.forbes.com/councils/forbestechcouncil/2023/04/07/five-ways-to-improve-your-acquisition-valuation-for-your-saas-startup/" target="_blank" rel="noopener">funding communications</a>, developed executive <a href="https://www.thecopyguild.com/blog/why-thought-leadership-matters-more-in-the-age-of-ai-and-geo" target="_blank" rel="noopener">thought leadership</a> for American publications and grew organic search traffic by 30%.
+            Previously, as Managing Editor at Threecolts, a $90 million enterprise software startup, I built the editorial function from the ground up as the company expanded from 21 to 150 employees across 31 countries. Working directly with the CEO, I helped shape the company's narrative, developed executive <a href="https://www.thecopyguild.com/blog/why-thought-leadership-matters-more-in-the-age-of-ai-and-geo" target="_blank" rel="noopener">thought leadership</a> for American publications and grew organic search traffic by 30%.
           </p>
 
           <p>
@@ -369,18 +416,19 @@
           </p>
 
           <p>
-            I'm particularly interested in <a href="https://www.thecopyguild.com/blog/naturalaiagents" target="_blank" rel="noopener">artificial intelligence</a>, both as a subject and as a tool for building things. I've explored agentic AI, designed AI-assisted product features and developed editorial systems that bring together human judgement and emerging technology.
+            My interest in <a href="https://www.thecopyguild.com/blog/naturalaiagents" target="_blank" rel="noopener">artificial intelligence</a> is both intellectual and practical. I've explored agentic AI, designed AI-assisted product features and experimented with the possibilities that emerge when editorial thinking meets code.
           </p>
 
           <p>
-            Before journalism and technology, I worked in film and theatre with BAFTA- and Oscar-nominated teams. That's where I learned to find the human story inside complex material, understand narrative structure and recognise what makes an idea compelling.
+            Before journalism and technology, I worked in film and theatre with BAFTA- and Oscar-nominated teams. That experience continues to inform how I approach my work: thinking in narrative arcs, finding the human story inside complex material and recognising the potential of an idea before it has taken shape.
           </p>
 
           <p>
-            Across all of my work, my approach is consistent: get close to the people doing the work, ask the questions that matter, and find the evidence that makes an argument worth believing.
+            I'm interested in developing ideas over time and across forms — an essay, a series of films, an original publication or a sustained body of editorial work. Whatever the medium, my approach remains consistent: get close to the people doing the work, ask the questions that matter, and find the evidence that makes an argument worth believing.
           </p>
 
           <p><a href="mailto:emmavuletic@gmail.com">emmavuletic@gmail.com</a></p>
+
 
 
         </div>
@@ -411,6 +459,11 @@
      tabindex="0"
      aria-label="Open about"
   ><span id="ball-text" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-size:clamp(13px,2.2vmin,18px);color:rgba(255,255,255,0.45);letter-spacing:0.08em;pointer-events:none;user-select:none;">∴</span></div>
+
+  <div id="wiki-caption">
+    Powered by Wikipedia edits.
+    <span id="wiki-flicker"></span>
+  </div>
 
   <button id="sound-btn" aria-label="Start sound">
     <!-- speaker icon: shown when sound is off -->
@@ -522,7 +575,7 @@
     const ballText = document.getElementById("ball-text");
 
     function randSpeed() {
-      return SPEED_MIN + Math.random() * (SPEED_MAX - SPEED_MIN);
+      return (SPEED_MIN + Math.random() * (SPEED_MAX - SPEED_MIN)) * speedFactor;
     }
 
     const vw = () => (window.visualViewport ? window.visualViewport.width  : window.innerWidth);
@@ -840,6 +893,111 @@
         }
       }
     }
+
+    /* ══════════════════════════════════════════
+       WIKIPEDIA LIVE EDIT STREAM
+       Connects to Wikimedia EventSource, filters
+       human edits to Wikipedia, scales ball speed
+       to reflect the rolling 30-second edit rate.
+    ══════════════════════════════════════════ */
+    const WP_STREAM   = 'https://stream.wikimedia.org/v2/stream/recentchange';
+    const WINDOW_MS   = 30000;
+    const BASE_RATE   = 5;   /* ~edits/sec at normal speed */
+    const MAX_RATE    = 25;  /* edits/sec at max speed */
+
+    let editTimestamps = [];
+    let speedFactor    = 1.0;
+    let esSource       = null;
+    let reconnectTimer = null;
+
+    const flickerEl   = document.getElementById('wiki-flicker');
+    let   flickerPool = [];
+    const FLICKER_CHARS = '01ABCDEFabcdef+=/><{}[]_|~';
+
+    function randomFlickerStr(len) {
+      let s = '';
+      for (let i = 0; i < len; i++)
+        s += FLICKER_CHARS[Math.floor(Math.random() * FLICKER_CHARS.length)];
+      return s;
+    }
+
+    function pushFlicker(title, lang) {
+      /* format: lang · truncated title */
+      const short = (title || '').replace(/_/g, ' ').slice(0, 22);
+      flickerPool.push(`${lang} · ${short}`);
+      if (flickerPool.length > 12) flickerPool.shift();
+    }
+
+    let flickerFrame = 0;
+    function animateFlicker() {
+      flickerFrame++;
+      if (flickerPool.length > 0) {
+        /* every ~8 frames swap to next item, with brief glitch frames */
+        if (flickerFrame % 8 === 0) {
+          flickerPool.push(flickerPool.shift()); /* rotate */
+        }
+        const base  = flickerPool[0] || '';
+        /* randomly corrupt 1–3 chars to simulate data noise */
+        let display = base.split('');
+        const hits  = Math.floor(Math.random() * 3);
+        for (let i = 0; i < hits; i++) {
+          const pos = Math.floor(Math.random() * display.length);
+          display[pos] = FLICKER_CHARS[Math.floor(Math.random() * FLICKER_CHARS.length)];
+        }
+        flickerEl.textContent = display.join('');
+      } else {
+        flickerEl.textContent = randomFlickerStr(Math.floor(8 + Math.random() * 8));
+      }
+      requestAnimationFrame(animateFlicker);
+    }
+    requestAnimationFrame(animateFlicker);
+
+    function connectWikiStream() {
+      if (esSource) { esSource.close(); esSource = null; }
+      clearTimeout(reconnectTimer);
+
+      esSource = new EventSource(WP_STREAM);
+
+      esSource.onmessage = (e) => {
+        try {
+          const d = JSON.parse(e.data);
+          /* human edits only, Wikipedia projects only */
+          if (
+            d.bot === false &&
+            (d.type === 'edit' || d.type === 'new') &&
+            typeof d.server_name === 'string' &&
+            d.server_name.endsWith('.wikipedia.org')
+          ) {
+            editTimestamps.push(Date.now());
+            const lang = (d.server_name || '').replace('.wikipedia.org', '');
+            pushFlicker(d.title, lang);
+          }
+        } catch (_) {}
+      };
+
+      esSource.onerror = () => {
+        esSource.close();
+        esSource = null;
+        /* exponential back-off capped at 15 s */
+        reconnectTimer = setTimeout(connectWikiStream, Math.min(
+          15000, 2000 + Math.random() * 3000
+        ));
+      };
+    }
+
+    function updateSpeedFactor() {
+      const now    = Date.now();
+      const cutoff = now - WINDOW_MS;
+      /* drop stale timestamps */
+      editTimestamps = editTimestamps.filter(t => t > cutoff);
+      const rate   = editTimestamps.length / 30; /* edits/sec over 30 s */
+      /* smooth toward new target (lerp) */
+      const target = Math.max(0.4, Math.min(3.0, rate / BASE_RATE));
+      speedFactor  = speedFactor + (target - speedFactor) * 0.15;
+    }
+
+    setInterval(updateSpeedFactor, 1000);
+    connectWikiStream();
 
     /* ── Sound button: speaker = off, cross = on ── */
     soundBtn.addEventListener("click", () => {
